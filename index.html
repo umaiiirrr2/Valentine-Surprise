@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine’s Day❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #fdf8f3;
+            --soft-pink: #f4e8e1;
+            --rose: #d4a5a5;
+            --deep-rose: #b08080;
+            --lavender: #d4b5d4;
+            --peach: #ffd4b5;
+            --mint: #b5e7d4;
+            --text-dark: #4a3f35;
+            --text-light: #8b7f75;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--soft-pink) 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Animated gradient background */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                var(--soft-pink) 0%, 
+                var(--lavender) 25%, 
+                var(--peach) 50%, 
+                var(--mint) 75%, 
+                var(--soft-pink) 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 30s ease infinite;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--soft-pink) 0%, var(--lavender) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 1;
+            transition: opacity 1s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-heart {
+            font-size: 4rem;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+        }
+
+        .loading-text {
+            margin-top: 2rem;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            animation: fadeInOut 2s ease-in-out infinite;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Floating particles animation */
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .particle-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            opacity: 0;
+            animation: float-particle linear infinite;
+        }
+
+        .particle.heart {
+            font-size: 20px;
+            color: var(--rose);
+        }
+
+        .particle.sparkle {
+            font-size: 16px;
+            color: var(--lavender);
+        }
+
+        .particle.star {
+            font-size: 18px;
+            color: var(--peach);
+        }
+
+        /* Landing Screen */
+        .landing-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--soft-pink) 0%, var(--lavender) 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 1;
+            transition: opacity 1s ease;
+            padding: 2rem;
+        }
+
+        .landing-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .landing-title {
+            font-family: 'Mrs Saint Delafield', cursive;
+            font-size: clamp(2.5rem, 10vw, 5rem);
+            color: var(--deep-rose);
+            margin-bottom: 1rem;
+            animation: fadeInScale 1.5s ease-out;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .landing-subtitle {
+            font-size: clamp(1rem, 3.5vw, 1.5rem);
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            text-align: center;
+            max-width: 500px;
+            line-height: 1.6;
+            animation: fadeIn 1.5s ease-out 0.5s backwards;
+            padding: 0 1rem;
+        }
+
+        .start-button {
+            padding: 1rem 2.5rem;
+            font-family: 'Crimson Pro', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--cream);
+            background: linear-gradient(135deg, var(--deep-rose), var(--lavender));
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(176, 128, 128, 0.3);
+            animation: fadeIn 1.5s ease-out 1s backwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .start-button:hover::before {
+            left: 100%;
+        }
+
+        .start-button:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 6px 25px rgba(176, 128, 128, 0.5);
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 1rem 1rem 8rem 1rem;
+            min-height: 100vh;
+            position: relative;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .main-container.visible {
+            opacity: 1;
+        }
+
+        /* Music Control - Mobile Optimized */
+        .music-control {
+            position: fixed;
+            top: 0.75rem;
+            right: 0.75rem;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.75rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+            min-width: 160px;
+            max-width: 180px;
+        }
+
+        .music-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.4rem;
+        }
+
+        .music-button {
+            background: linear-gradient(135deg, var(--rose), var(--lavender));
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+
+        .music-button:hover {
+            transform: scale(1.1);
+        }
+
+        .music-label {
+            font-size: 0.75rem;
+            color: var(--text-dark);
+            font-weight: 600;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .now-playing {
+            font-size: 0.7rem;
+            color: var(--text-light);
+            font-style: italic;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .song-controls {
+            display: flex;
+            gap: 0.4rem;
+            margin-top: 0.3rem;
+        }
+
+        .song-nav-btn {
+            flex: 1;
+            background: var(--soft-pink);
+            border: none;
+            padding: 0.4rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: all 0.3s ease;
+            color: var(--text-dark);
+        }
+
+        .song-nav-btn:hover {
+            background: var(--rose);
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        /* Love Quote - Replaces Countdown */
+        .love-quote {
+            position: fixed;
+            top: 0.75rem;
+            left: 0.75rem;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.75rem 1rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            max-width: 140px;
+        }
+
+        .quote-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .quote-text {
+            font-family: 'Mrs Saint Delafield', cursive;
+            font-size: 1.1rem;
+            color: var(--deep-rose);
+            line-height: 1.3;
+        }
+
+        /* Memory Card with Polaroid Style */
+        .memory-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem 1rem 2.5rem 1rem;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12), 
+                        0 2px 8px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) translateY(30px);
+            width: calc(100% - 1rem);
+            max-width: 600px;
+            pointer-events: none;
+        }
+
+        .memory-card::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 20px;
+            background: var(--rose);
+            opacity: 0.3;
+            border-radius: 10px;
+            filter: blur(8px);
+        }
+
+        .memory-card.active {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+            position: relative;
+            left: 0;
+            transform: none;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto 1rem;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #f0f0f0;
+            aspect-ratio: 9/16;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Memories Container Positioning */
+        #memoriesContainer {
+            position: relative;
+            min-height: 500px;
+            margin-bottom: 6rem;
+            margin-top: 4rem;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(212, 165, 165, 0.1), 
+                rgba(212, 181, 212, 0.1));
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.5;
+        }
+
+        .memory-video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .video-download {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            z-index: 2;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .video-download:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        .memory-note {
+            font-family: 'Mrs Saint Delafield', cursive;
+            font-size: 1.5rem;
+            color: var(--deep-rose);
+            text-align: center;
+            line-height: 1.5;
+            margin-bottom: 0.75rem;
+            min-height: 50px;
+            padding: 0 0.5rem;
+        }
+
+        .memory-caption {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-align: center;
+            font-style: italic;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Hidden Messages */
+        .hidden-message-trigger {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--rose);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0.5rem;
+            border-radius: 10px;
+        }
+
+        .hidden-message-trigger:hover {
+            background: var(--soft-pink);
+            color: var(--deep-rose);
+        }
+
+        .hidden-message {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            background: var(--soft-pink);
+            border-radius: 10px;
+            padding: 0 1rem;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        .hidden-message.revealed {
+            max-height: 300px;
+            padding: 1rem;
+        }
+
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .nav-button {
+            padding: 0.75rem 1.5rem;
+            font-family: 'Crimson Pro', serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, var(--rose), var(--lavender));
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 165, 165, 0.3);
+        }
+
+        .nav-button:hover:not(:disabled) {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(212, 165, 165, 0.4);
+        }
+
+        .nav-button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* Fixed Navigation for better UX */
+        .fixed-nav {
+            position: fixed;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 99;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 0.75rem 1rem;
+            border-radius: 50px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            display: flex;
+            gap: 0.75rem;
+            width: calc(100% - 2rem);
+            max-width: 400px;
+        }
+
+        /* Progress with Constellation Effect */
+        .progress-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            height: 30px;
+            padding: 0 0.5rem;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--text-light);
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        .progress-line-active {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--rose), var(--lavender));
+            transition: width 0.5s ease;
+            z-index: 1;
+        }
+
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--text-light);
+            opacity: 0.3;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+            cursor: pointer;
+        }
+
+        .progress-dot:hover {
+            transform: scale(1.3);
+        }
+
+        .progress-dot.active {
+            opacity: 1;
+            background: linear-gradient(135deg, var(--deep-rose), var(--lavender));
+            transform: scale(1.4);
+            box-shadow: 0 0 15px rgba(212, 165, 165, 0.6);
+        }
+
+        .progress-dot.completed {
+            opacity: 0.8;
+            background: var(--rose);
+        }
+
+        /* Shake to Trigger */
+        .shake-trigger {
+            position: fixed;
+            bottom: 5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            z-index: 98;
+            font-size: 0.8rem;
+            color: var(--text-light);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            user-select: none;
+            max-width: calc(100% - 4rem);
+            text-align: center;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .shake-trigger.clicked {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(-50%) rotate(0deg); }
+            25% { transform: translateX(-50%) rotate(-10deg); }
+            75% { transform: translateX(-50%) rotate(10deg); }
+        }
+
+        /* Video Modal Overlay for Birthday Song */
+        .video-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            padding: 1rem;
+        }
+
+        .video-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .video-modal-content {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            max-height: 90vh;
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem 1.5rem 1.5rem 1.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: modalSlideIn 0.6s ease-out;
+            overflow-y: auto;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: scale(0.8) translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .video-modal-header {
+            font-family: 'Mrs Saint Delafield', cursive;
+            font-size: 2rem;
+            color: var(--deep-rose);
+            text-align: center;
+            margin-bottom: 1rem;
+            animation: fadeIn 1s ease-out 0.3s backwards;
+        }
+
+        .video-modal-video-container {
+            width: 100%;
+            margin: 0 auto;
+            aspect-ratio: 9/16;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 1s ease-out 0.5s backwards;
+        }
+
+        .video-modal-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-modal-close {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--rose), var(--lavender));
+            color: white;
+            border: 3px solid white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            font-weight: bold;
+        }
+
+        .video-modal-close:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .video-modal-message {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 1rem;
+            color: var(--text-dark);
+            font-style: italic;
+            animation: fadeIn 1s ease-out 0.7s backwards;
+        }
+
+        /* Confetti Animation */
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) translateX(var(--drift, 0)) rotate(var(--rotation, 720deg));
+                opacity: 0;
+            }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--rose);
+            position: absolute;
+            animation: confetti-fall 3s linear;
+            z-index: 999;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Photo Collage Intermission */
+        .photo-intermission {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+            display: none;
+            text-align: center;
+            opacity: 0;
+            transition: all 0.6s ease;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 1rem);
+            max-width: 600px;
+            pointer-events: none;
+        }
+
+        .photo-intermission.active {
+            display: block;
+            opacity: 1;
+            pointer-events: auto;
+            position: relative;
+            left: 0;
+            transform: none;
+        }
+
+        .intermission-title {
+            font-family: 'Mrs Saint Delafield', cursive;
+            font-size: 2rem;
+            color: var(--deep-rose);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .photo-grid img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-grid img:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        /* Final Message */
+        .final-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            display: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--soft-pink) 0%, transparent 70%);
+            opacity: 0.3;
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .final-section.active {
+            display: block;
+            animation: fadeInScale 1s ease-out;
+        }
+
+        .final-title {
+            font-family: 'Mrs Saint Delafield', cursive;
+            font-size: 2.5rem;
+            color: var(--deep-rose);
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-message {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            text-align: left;
+            position: relative;
+            z-index: 1;
+        }
+
+        .final-signature {
+            font-family: 'Mrs Saint Delafield', cursive;
+            font-size: 1.8rem;
+            color: var(--rose);
+            margin-top: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .reply-section {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 2px dashed var(--soft-pink);
+            position: relative;
+            z-index: 1;
+        }
+
+        .reply-prompt {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 0.75rem;
+        }
+
+        .reply-textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 0.875rem;
+            border: 2px solid var(--soft-pink);
+            border-radius: 12px;
+            font-family: 'Crimson Pro', serif;
+            font-size: 0.95rem;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+
+        .reply-textarea:focus {
+            outline: none;
+            border-color: var(--rose);
+        }
+
+        .reply-button {
+            margin-top: 0.875rem;
+            padding: 0.875rem 2rem;
+            background: linear-gradient(135deg, var(--rose), var(--lavender));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Crimson Pro', serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 165, 165, 0.3);
+        }
+
+        .reply-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 165, 165, 0.4);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Hide scrollbar but keep functionality */
+        body::-webkit-scrollbar {
+            width: 0;
+            display: none;
+        }
+        body {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-heart">♥</div>
+        <div class="loading-text">Loading your surprise...</div>
+    </div>
+
+    <!-- Floating Particles Background -->
+    <div class="particle-container" id="particleContainer"></div>
+
+    <!-- Landing Screen -->
+    <div class="landing-screen hidden" id="landingScreen">
+        <h1 class="landing-title">Happy Valentine’s Day, Beautiful</h1>
+        <p class="landing-subtitle">Happy Valentine’s Day, Manni you are the most beautiful chapter of my life.
+With you, every heartbeat feels special and every moment feels like forever.</p>
+        <button class="start-button" onclick="startExperience()">Begin the Surprise ✨</button>
+    </div>
+
+    <!-- Video Modal for Birthday Song -->
+    <div class="video-modal" id="birthdayVideoModal">
+        <div class="video-modal-content">
+            <button class="video-modal-close" onclick="closeBirthdayVideo()">✕</button>
+            <div class="video-modal-header">Meri Shezadi</div>
+            <div class="video-modal-video-container">
+                <video class="video-modal-video" id="birthdayVideo" controls>
+                    <source src="birthday-song.mp4" type="video/mp4">
+                    Your browser doesn't support video.
+                </video>
+            </div>
+            <div class="video-modal-message">
+                Made this just for you, beautiful ❤️
+            </div>
+        </div>
+    </div>
+
+    <!-- Love Quote (Replaces Countdown) -->
+    <div class="love-quote">
+        <div class="quote-icon">💕</div>
+        <div class="quote-text">You're my favorite everything</div>
+    </div>
+
+    <!-- Music Control -->
+    <div class="music-control">
+        <div class="music-header">
+            <button class="music-button" id="musicButton" onclick="toggleMusic()">🔇</button>
+            <span class="music-label" id="musicLabel">Play Music</span>
+        </div>
+        <div class="now-playing" id="nowPlaying">No song playing</div>
+        <div class="song-controls">
+            <button class="song-nav-btn" onclick="previousSong()">⏮ Prev</button>
+            <button class="song-nav-btn" onclick="nextSong()">Next ⏭</button>
+        </div>
+    </div>
+
+    <!-- Shake Trigger -->
+    <div class="shake-trigger" id="shakeTrigger" onclick="triggerHeartExplosion()">
+        💖 Click for Magic! 💖
+    </div>
+
+    <!-- Fixed Navigation -->
+    <div class="fixed-nav" id="fixedNav">
+        <button class="nav-button" id="prevButton" onclick="previousMemory()" disabled>← Previous</button>
+        <button class="nav-button" id="nextButton" onclick="nextMemory()">Next →</button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container" id="mainContainer">
+        <!-- Progress Dots with Constellation -->
+        <div class="progress-container" id="progressContainer">
+            <div class="progress-line"></div>
+            <div class="progress-line-active" id="progressLineActive"></div>
+        </div>
+
+        <!-- Memory Cards (populated by JavaScript) -->
+        <div id="memoriesContainer"></div>
+
+        <!-- Final Message -->
+        <div class="final-section" id="finalSection">
+            <h2 class="final-title">You Mean Everything to Me</h2>
+            <div class="final-message">
+ <p style="margin-bottom: 1.5rem;">
+I miss you my manni more than words can say. When you leave me, I can’t explain how heavy it feels inside. Remember at the airport lounge? I was screaming like a baby, because letting you go, even for a little while, is impossible for me. My baby wife, I’m yours only, and I promise we’ll make everything happen together.
+</p>
+<p style="margin-bottom: 1.5rem;">
+Never judge my love, even if life throws complications our way. When I say you are my childhood love, I truly mean it—I could die for you. Always remember, even if the whole world turns against you, I will always be on your side. If it’s your mistake, I don’t care what anyone thinks. I’ve left everything for you, and this is not a joke.
+</p>
+<p style="margin-bottom: 1.5rem;">
+I love your little pickiness, the way you get annoyed at small things, and how stubborn you can be—it makes me smile every time. Even when you tease me or act grumpy, I adore it, because it’s you. You make me laugh, you make me crazy, and I love every bit of your quirks.
+</p>
+<p style="margin-bottom: 1.5rem;">
+I want you to know that every snap, every message, every little thing you send me means the world. When I see you smiling in a video, it lights up my day. And yes, the ones where you say you have no makeup, only lip gloss? My favorite videos, and I treasure them more than you know. You have no idea how much you mean to me.
+</p>
+<p style="margin-bottom: 1.5rem;">
+I love being closey and cringy in front of you, being that little baby who just wants to cuddle forever. Even if we are apart, I feel you here with me. Your voice, your laughter, your little nagging moments—they make me feel connected, like distance doesn’t exist. I want to hold you, annoy you, love you, and never let go.
+</p>
+
+
+
+</div>
+
+            <div class="final-signature">Forever Yours ❤️</div>
+            
+            <div class="reply-section">
+                <div class="reply-prompt">Want to send me a message back? 💌</div>
+                <textarea class="reply-textarea" id="replyText" placeholder="Type your thoughts here..."></textarea>
+                <button class="reply-button" onclick="sendReply()">Send My Love 💕</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Audio Elements -->
+    <audio id="backgroundMusic" loop></audio>
+
+    <script>
+        // ==================== CONFIGURATION ====================
+        
+        // BIRTHDAY SONG VIDEO - Replace with your actual video file!
+        const birthdaySongVideo = 'birthday-song.mp4'; // Your singing video path
+        
+        // Replace with your actual video file paths
+        const memories = [
+    {
+        video: 'videos/snap1.mp4',
+        note: 'Your bob cut always makes me fall for you even more — you honestly don’t need any makeup, you’re already incredibly beautiful.',
+        caption: 'I Love You.',
+        hiddenMessage: 'Your presence alone is enough for me — I don’t need anything else when you’re by my side.'
+    },
+    {
+        video: 'videos/snap2.mp4',
+        note: 'This is hands down the best movie night ever — and the best ride of my life with the prettiest girl by my side.',
+        caption: 'I Love You',
+        hiddenMessage: 'I memorized every detail of you in this. Still waiting to see it again.'
+    },
+    {
+        video: 'videos/snap3.mp4',
+        note: 'I love your topknot so much — it’s effortlessly beautiful, just like you, and somehow it makes me fall for you even more every time I see it.',
+        caption: 'I Love You',
+        hiddenMessage: 'Your eyes do all the talking. I could get lost in them and never want directions back.'
+    },
+    {
+        video: 'videos/snap4.mp4',
+        note: 'I love being closey, all cringy lil’ baby in front of you',
+        caption: 'Missing you a little extra here',
+        hiddenMessage: 'This video hurt and healed me at the same time. I missed you more than words could explain.'
+    },
+     {
+        video: 'videos/snap5.mp4',
+        note: 'I love being closey, all cringy lil’ baby in front of you',
+        caption: 'Missing you a little extra here',
+        hiddenMessage: 'This video hurt and healed me at the same time. I missed you more than words could explain.'
+    },
+    {
+        video: 'videos/snap6.mp4',
+        note: 'I love when you make those short clips and strike your cute poses — I just stand there like a statue, completely lost in you.',
+        caption: 'I Love You',
+        hiddenMessage: 'My Prettiest Bride'
+    },
+    {
+        video: 'videos/snap7.mp4',
+        note: 'I love when you’re in a jolly mood — your laughter turns my whole world brighter and my heart lighter. 💕',
+        caption: 'I Love You',
+        hiddenMessage: 'Public appearances, private heart attacks'
+    },
+    {
+        video: 'videos/snap8.mp4',
+        note: 'I’d rather impress you with my love and sincerity than try to act social or dance like a monkey just for attention. 💫',
+        caption: 'I Love You',
+        hiddenMessage: 'You know exactly what you\'re doing to me… and I\'m not complaining.😉'
+    },
+    {
+        video: 'videos/snap9.mp4',
+        note: 'I will never forget the day you first rested your head on my shoulder — in that moment, the whole world felt perfectly right. 💕',
+        caption: 'I Love You',
+        hiddenMessage: 'You don\'t just look like a heroine you feel like the love story I\'ve always wanted.'
+    }
+];
+
+
+        // Multiple songs playlist - Replace with your actual music files
+        const playlist = [
+            { title: 'Our Song', file: 'music/Song1.mp3' },
+            { title: 'The One That Reminds Me of You', file: 'music/Song2.mp3' },
+            { title: 'This One As Well', file: 'music/Song3.mp3' },
+            { title: 'Distance Can\'t Stop Us', file: 'music/Song4.mp3' },
+            { title: 'Love you Forever and Always', file: 'music/Song5.mp3' }
+        ];
+
+        // Optional: Photo collage images (shown between memories)
+        const collagePhotos = [
+            'photos/photo1.jpeg',
+            'photos/photo2.jpeg',
+            'photos/photo3.jpeg',
+            'photos/photo4.jpeg'
+        ];
+
+        // Love quotes that rotate
+        const loveQuotes = [
+            "You're my favorite everything",
+            "Distance means nothing",
+            "My heart is yours",
+            "Forever and always",
+            "You complete me",
+            "My greatest adventure"
+        ];
+        let currentQuoteIndex = 0;
+
+        // ==================== STATE VARIABLES ====================
+        let currentMemory = 0;
+        let currentSongIndex = 0;
+        let musicPlaying = false;
+        let shakeClicks = 0;
+        let videosLoaded = 0;
+
+        // ==================== INITIALIZATION ====================
+        function init() {
+            // Simulate loading time
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+                document.getElementById('landingScreen').classList.remove('hidden');
+            }, 2000);
+
+            createProgressDots();
+            renderMemories();
+            createFloatingParticles();
+            rotateLoveQuotes();
+            
+            // Setup playlist
+            setupPlaylist();
+            
+            // Preload videos
+            preloadVideos();
+            
+            // Add swipe support for mobile
+            addSwipeSupport();
+            
+            // Add keyboard navigation
+            addKeyboardNavigation();
+        }
+
+        // ==================== LOVE QUOTE ROTATION ====================
+        function rotateLoveQuotes() {
+            setInterval(() => {
+                currentQuoteIndex = (currentQuoteIndex + 1) % loveQuotes.length;
+                const quoteElement = document.querySelector('.quote-text');
+                quoteElement.style.opacity = '0';
+                setTimeout(() => {
+                    quoteElement.textContent = loveQuotes[currentQuoteIndex];
+                    quoteElement.style.opacity = '1';
+                }, 300);
+            }, 5000);
+        }
+
+        // ==================== EXPERIENCE START ====================
+        function startExperience() {
+            document.getElementById('landingScreen').classList.add('hidden');
+            setTimeout(() => {
+                document.getElementById('mainContainer').classList.add('visible');
+                showMemory(0);
+                triggerConfetti(50);
+            }, 1000);
+        }
+
+        // ==================== MUSIC CONTROLS ====================
+        function setupPlaylist() {
+            const audio = document.getElementById('backgroundMusic');
+            
+            // Set first song
+            if (playlist.length > 0) {
+                const source = document.createElement('source');
+                source.src = playlist[0].file;
+                source.type = 'audio/mpeg';
+                audio.appendChild(source);
+                
+                // Auto-advance to next song
+                audio.addEventListener('ended', () => {
+                    nextSong();
+                });
+            }
+        }
+
+        function toggleMusic() {
+            const audio = document.getElementById('backgroundMusic');
+            const button = document.getElementById('musicButton');
+            const label = document.getElementById('musicLabel');
+
+            if (musicPlaying) {
+                audio.pause();
+                button.textContent = '🔇';
+                label.textContent = 'Play Music';
+                musicPlaying = false;
+            } else {
+                audio.play().catch(e => console.log('Audio play prevented:', e));
+                button.textContent = '🔊';
+                label.textContent = 'Now Playing';
+                musicPlaying = true;
+                updateNowPlaying();
+            }
+        }
+
+        function nextSong() {
+            currentSongIndex = (currentSongIndex + 1) % playlist.length;
+            changeSong();
+        }
+
+        function previousSong() {
+            currentSongIndex = (currentSongIndex - 1 + playlist.length) % playlist.length;
+            changeSong();
+        }
+
+        function changeSong() {
+            const audio = document.getElementById('backgroundMusic');
+            const wasPlaying = musicPlaying;
+            
+            audio.innerHTML = '';
+            const source = document.createElement('source');
+            source.src = playlist[currentSongIndex].file;
+            source.type = 'audio/mpeg';
+            audio.appendChild(source);
+            audio.load();
+            
+            if (wasPlaying) {
+                audio.play().catch(e => console.log('Audio play prevented:', e));
+            }
+            
+            updateNowPlaying();
+        }
+
+        function updateNowPlaying() {
+            const nowPlaying = document.getElementById('nowPlaying');
+            if (musicPlaying && playlist[currentSongIndex]) {
+                nowPlaying.textContent = `♪ ${playlist[currentSongIndex].title}`;
+            } else {
+                nowPlaying.textContent = 'No song playing';
+            }
+        }
+
+        // ==================== PROGRESS INDICATORS ====================
+        function createProgressDots() {
+            const container = document.getElementById('progressContainer');
+            memories.forEach((_, index) => {
+                const dot = document.createElement('div');
+                dot.className = 'progress-dot';
+                dot.id = `dot-${index}`;
+                dot.onclick = () => jumpToMemory(index);
+                container.appendChild(dot);
+            });
+        }
+
+        function updateProgressLine() {
+            const progressLine = document.getElementById('progressLineActive');
+            const percentage = (currentMemory / (memories.length - 1)) * 100;
+            progressLine.style.width = percentage + '%';
+        }
+
+        function jumpToMemory(index) {
+            if (index <= currentMemory) {
+                currentMemory = index;
+                showMemory(index);
+            }
+        }
+
+        // ==================== MEMORY RENDERING ====================
+        function renderMemories() {
+            const container = document.getElementById('memoriesContainer');
+            memories.forEach((memory, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.id = `memory-${index}`;
+                card.innerHTML = `
+                    <div class="video-container">
+                        <div class="video-overlay"></div>
+                        <video class="memory-video" loop muted playsinline preload="metadata">
+                            <source src="${memory.video}" type="video/mp4">
+                            Your browser doesn't support video.
+                        </video>
+                        <button class="video-download" onclick="downloadVideo('${memory.video}', 'memory-${index + 1}.mp4')">
+                            💾 Save
+                        </button>
+                    </div>
+                    <div class="memory-note">${memory.note}</div>
+                    <div class="memory-caption">${memory.caption}</div>
+                    <div class="hidden-message-trigger" onclick="toggleHiddenMessage(${index})">
+                        💌 Tap for a secret message...
+                    </div>
+                    <div class="hidden-message" id="hidden-${index}">
+                        ${memory.hiddenMessage}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            // Show photo intermission after 3rd memory
+            if (memories.length >= 3 && collagePhotos.length > 0) {
+                insertPhotoIntermission();
+            }
+        }
+
+        function insertPhotoIntermission() {
+            const container = document.getElementById('memoriesContainer');
+            const intermission = document.createElement('div');
+            intermission.className = 'photo-intermission';
+            intermission.id = 'photo-intermission';
+            intermission.innerHTML = `
+                <div class="intermission-title">Some of my favorite pictures of you, you know which two are missing from here😄</div>
+                <div class="photo-grid">
+                    ${collagePhotos.map(photo => `<img src="${photo}" alt="Memory" loading="lazy">`).join('')}
+                </div>
+                <div class="memory-caption">Each one makes me smile</div>
+            `;
+            
+            // Append to container
+            container.appendChild(intermission);
+        }
+
+        function showMemory(index) {
+            // Pause all videos first
+            document.querySelectorAll('.memory-card video').forEach(video => {
+                video.pause();
+            });
+
+            // Hide all cards and intermission
+            document.querySelectorAll('.memory-card').forEach(card => {
+                card.classList.remove('active');
+                card.style.display = 'none';
+            });
+            const intermission = document.getElementById('photo-intermission');
+            if (intermission) {
+                intermission.classList.remove('active');
+                intermission.style.display = 'none';
+            }
+
+            // Show intermission if at index 3
+            if (index === 3 && collagePhotos.length > 0 && intermission) {
+                intermission.style.display = 'block';
+                intermission.classList.add('active');
+            } else {
+                // Show current card
+                const currentCard = document.getElementById(`memory-${index}`);
+                if (currentCard) {
+                    currentCard.style.display = 'block';
+                    // Small delay to trigger transition
+                    setTimeout(() => {
+                        currentCard.classList.add('active');
+                    }, 10);
+                    
+                    // Play video
+                    const video = currentCard.querySelector('video');
+                    if (video) {
+                        video.currentTime = 0; // Reset to start
+                        video.play().catch(e => console.log('Video autoplay prevented:', e));
+                    }
+                }
+            }
+
+            // Update progress dots
+            document.querySelectorAll('.progress-dot').forEach((dot, i) => {
+                dot.classList.remove('active');
+                dot.classList.toggle('completed', i < index);
+                if (i === index) {
+                    dot.classList.add('active');
+                }
+            });
+
+            updateProgressLine();
+
+            // Update navigation buttons
+            document.getElementById('prevButton').disabled = index === 0;
+            
+            if (index === memories.length - 1) {
+                document.getElementById('nextButton').textContent = 'See Final Message 💕';
+            } else {
+                document.getElementById('nextButton').textContent = 'Next →';
+            }
+
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleHiddenMessage(index) {
+            const message = document.getElementById(`hidden-${index}`);
+            message.classList.toggle('revealed');
+        }
+
+        // ==================== NAVIGATION ====================
+        function nextMemory() {
+            if (currentMemory < memories.length - 1) {
+                currentMemory++;
+                showMemory(currentMemory);
+            } else {
+                showFinalMessage();
+            }
+        }
+
+        function previousMemory() {
+            if (currentMemory > 0) {
+                currentMemory--;
+                showMemory(currentMemory);
+            }
+        }
+
+        function showFinalMessage() {
+            document.getElementById('memoriesContainer').style.display = 'none';
+            document.getElementById('progressContainer').style.display = 'none';
+            document.getElementById('fixedNav').style.display = 'none';
+            document.getElementById('shakeTrigger').style.display = 'none';
+            document.getElementById('finalSection').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            triggerConfetti(100);
+        }
+
+        // ==================== INTERACTIVE FEATURES ====================
+        function triggerHeartExplosion() {
+            const trigger = document.getElementById('shakeTrigger');
+            trigger.classList.add('clicked');
+            
+            shakeClicks++;
+            
+            if (shakeClicks >= 3) {
+                // Open birthday video modal with confetti
+                openBirthdayVideo();
+                
+                // Reset counter but keep button visible
+                shakeClicks = 0;
+                trigger.textContent = '💖 Watch Again! 💖';
+            } else {
+                // Show progress hint
+                const remaining = 3 - shakeClicks;
+                trigger.textContent = `💖 ${remaining} more click${remaining > 1 ? 's' : ''}! 💖`;
+                setTimeout(() => {
+                    if (shakeClicks < 3) {
+                        trigger.textContent = '💖 Click for Magic! 💖';
+                    }
+                }, 1000);
+            }
+            
+            setTimeout(() => {
+                trigger.classList.remove('clicked');
+            }, 500);
+        }
+
+        function openBirthdayVideo() {
+            const modal = document.getElementById('birthdayVideoModal');
+            const video = document.getElementById('birthdayVideo');
+            
+            // Show modal
+            modal.classList.add('active');
+            
+            // Play video
+            setTimeout(() => {
+                video.play().catch(e => console.log('Video play prevented:', e));
+            }, 600);
+            
+            // Trigger massive confetti burst
+            triggerConfetti(150);
+            
+            // Pause background music if playing
+            const bgMusic = document.getElementById('backgroundMusic');
+            if (musicPlaying) {
+                bgMusic.pause();
+            }
+        }
+
+        function closeBirthdayVideo() {
+            const modal = document.getElementById('birthdayVideoModal');
+            const video = document.getElementById('birthdayVideo');
+            
+            // Hide modal
+            modal.classList.remove('active');
+            
+            // Pause and reset video
+            video.pause();
+            video.currentTime = 0;
+            
+            // Resume background music if it was playing
+            const bgMusic = document.getElementById('backgroundMusic');
+            if (musicPlaying) {
+                bgMusic.play();
+            }
+        }
+
+        function triggerConfetti(count) {
+            const colors = ['var(--rose)', 'var(--lavender)', 'var(--peach)', 'var(--mint)', '#FFD700', '#FF69B4'];
+            const shapes = ['●', '■', '▲', '★', '♥'];
+            
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-20px';
+                    confetti.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+                    confetti.style.zIndex = '9998';
+                    confetti.style.pointerEvents = 'none';
+                    
+                    const duration = (Math.random() * 2 + 2) + 's';
+                    const rotation = (Math.random() * 720 - 360) + 'deg';
+                    const drift = (Math.random() * 200 - 100) + 'px';
+                    
+                    confetti.style.animation = `confetti-fall ${duration} ease-in-out`;
+                    confetti.style.setProperty('--drift', drift);
+                    confetti.style.setProperty('--rotation', rotation);
+                    
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), parseFloat(duration) * 1000);
+                }, i * 20);
+            }
+        }
+
+        // ==================== FLOATING PARTICLES ====================
+        function createFloatingParticles() {
+            const container = document.getElementById('particleContainer');
+            
+            function addParticle() {
+                const types = ['heart', 'sparkle', 'star'];
+                const symbols = ['♥', '✨', '⭐'];
+                const type = types[Math.floor(Math.random() * types.length)];
+                const symbol = symbols[types.indexOf(type)];
+                
+                const particle = document.createElement('div');
+                particle.className = `particle ${type}`;
+                particle.textContent = symbol;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particle.style.fontSize = (Math.random() * 10 + 15) + 'px';
+                
+                container.appendChild(particle);
+
+                setTimeout(() => {
+                    particle.remove();
+                }, 25000);
+            }
+
+            setInterval(addParticle, 2000);
+            
+            for (let i = 0; i < 8; i++) {
+                setTimeout(addParticle, i * 500);
+            }
+        }
+
+        function createFloatingHeart(explosion = false) {
+            const container = document.getElementById('particleContainer');
+            const heart = document.createElement('div');
+            heart.className = 'particle heart';
+            heart.textContent = '♥';
+            heart.style.left = explosion ? '50%' : Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            heart.style.fontSize = (Math.random() * 15 + 20) + 'px';
+            
+            if (explosion) {
+                heart.style.transform = `translateX(${(Math.random() - 0.5) * 200}px)`;
+            }
+            
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 10000);
+        }
+
+        // ==================== VIDEO FEATURES ====================
+        function preloadVideos() {
+            const videos = document.querySelectorAll('video');
+            const totalVideos = videos.length;
+            
+            videos.forEach(video => {
+                video.addEventListener('loadedmetadata', () => {
+                    videosLoaded++;
+                    if (videosLoaded === totalVideos) {
+                        console.log('All videos preloaded');
+                    }
+                });
+            });
+        }
+
+        function downloadVideo(videoUrl, filename) {
+            const a = document.createElement('a');
+            a.href = videoUrl;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        // ==================== REPLY FEATURE ====================
+        function sendReply() {
+            const replyText = document.getElementById('replyText').value;
+            
+            if (replyText.trim() === '') {
+                alert('Please write something first! 💕');
+                return;
+            }
+            
+            // In a real implementation, you would send this to a server
+            // For now, we'll just copy to clipboard and show confirmation
+            
+            navigator.clipboard.writeText(replyText).then(() => {
+                alert('Your message has been copied to clipboard! 💌\nPaste it anywhere to send it to me!');
+                document.getElementById('replyText').value = '';
+            }).catch(() => {
+                alert('Message saved! 💕\nCopy and send it to me whenever you\'re ready!');
+            });
+        }
+
+        // ==================== MOBILE FEATURES ====================
+        function addSwipeSupport() {
+            let touchStartX = 0;
+            let touchEndX = 0;
+            
+            const container = document.getElementById('mainContainer');
+            
+            container.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            });
+            
+            container.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            });
+            
+            function handleSwipe() {
+                const swipeThreshold = 50;
+                
+                if (touchEndX < touchStartX - swipeThreshold) {
+                    // Swipe left - next
+                    nextMemory();
+                }
+                
+                if (touchEndX > touchStartX + swipeThreshold) {
+                    // Swipe right - previous
+                    previousMemory();
+                }
+            }
+        }
+
+        function addKeyboardNavigation() {
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === ' ') {
+                    e.preventDefault();
+                    nextMemory();
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    previousMemory();
+                } else if (e.key === 'm' || e.key === 'M') {
+                    toggleMusic();
+                }
+            });
+        }
+
+        // ==================== VISIBILITY HANDLING ====================
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                document.querySelectorAll('video').forEach(v => v.pause());
+            } else {
+                const activeCard = document.querySelector('.memory-card.active');
+                if (activeCard) {
+                    activeCard.querySelector('video')?.play();
+                }
+            }
+        });
+
+        // ==================== INITIALIZE ====================
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
